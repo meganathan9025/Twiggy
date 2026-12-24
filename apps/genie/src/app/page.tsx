@@ -130,8 +130,13 @@ export default function GeniePage() {
       {/* Top Profile Bar */}
       <header className="relative z-10 border-b border-white/10 bg-[#14161D]/80 backdrop-blur-xl px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
+          <img
+            src="/logo.png"
+            alt="Twiggy Logo"
+            className="h-9 w-9 rounded-xl object-cover border border-[#C084FC]/40 shadow-[0_0_15px_rgba(192,132,252,0.3)]"
+          />
           <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-[#FACC15] via-[#FEF08A] to-[#C084FC] bg-clip-text text-transparent">
-            Twiggy Genie
+            Twiggy
           </span>
           <span className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-[#C084FC]/15 border border-[#C084FC]/40 text-[#E9D5FF]">
             <span className="h-2 w-2 rounded-full bg-[#FACC15] animate-pulse" />
