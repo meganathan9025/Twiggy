@@ -1,5 +1,5 @@
 "use client";
-
+import ReactMarkdown from "react-markdown";
 import { useState, useEffect, useCallback } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
@@ -161,7 +161,25 @@ export default function GeniePage() {
                 </div>
                 {m.parts.map((part: any, i: number) => {
                   if (part.type === "text") {
-                    return <div key={i} className="whitespace-pre-wrap">{part.text}</div>;
+                    return (
+                      <div key={i} className="text-sm leading-relaxed text-neutral-100">
+                        <ReactMarkdown
+                          components={{
+                            p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                            ul: ({ children }) => <ul className="list-disc pl-5 mb-2 space-y-1">{children}</ul>,
+                            ol: ({ children }) => <ol className="list-decimal pl-5 mb-2 space-y-1">{children}</ol>,
+                            strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
+                            code: ({ children }) => (
+                              <code className="rounded bg-neutral-800 px-1.5 py-0.5 text-xs text-orange-300">
+                                {children}
+                              </code>
+                            ),
+                          }}
+                        >
+                          {part.text}
+                        </ReactMarkdown>
+                      </div>
+                    );
                   }
                   if (part.type?.startsWith("tool-")) {
                     const toolName = part.type.replace("tool-", "");
